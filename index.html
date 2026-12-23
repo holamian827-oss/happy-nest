@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-mood="tea">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的快乐小窝 — 记录平凡生活里的小确幸</title>
+    <meta
+      name="description"
+      content="我的快乐小窝是一个安静、纯粹的个人非经营性生活记录小站，收藏日常随笔、读书笔记、光影感悟与慢生活碎片。"
+    />
+    <meta name="theme-color" content="#FAF6F0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          const saved = localStorage.getItem("happy-nest-theme");
+          const theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          const savedMood = localStorage.getItem("happy-nest-mood");
+          if (savedMood && ["tea", "rain", "read", "sunset"].includes(savedMood)) {
+            document.documentElement.dataset.mood = savedMood;
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文内容</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="回到我的快乐小窝首页">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="var(--surface-elevated)" stroke="var(--border)" />
+            <path d="M8.5 19.5 20 10l11.5 9.5" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12.5 18.5V29a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5V18.5" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M20 26.2c-2.8-1.9-4-3.4-4-5a2.25 2.25 0 0 1 4-1.35 2.25 2.25 0 0 1 4 1.35c0 1.6-1.2 3.1-4 5Z" fill="var(--accent)" />
+          </svg>
+          <span class="brand-text" data-config="siteName">我的快乐小窝</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#top">首页</a>
+          <a href="#journal">日常随笔</a>
+          <a href="#shelf">读书影记</a>
+          <a href="#timeline">时光碎片</a>
+          <a href="#about">关于小窝</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-pill"
+            id="themeToggle"
+            aria-label="切换暖阳与夜灯模式"
+            title="切换暖阳 / 夜灯"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <span class="theme-label" id="themeLabel">暖阳</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="展开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#top">首页</a>
+          <a href="#journal">日常随笔</a>
+          <a href="#shelf">读书影记</a>
+          <a href="#timeline">时光碎片</a>
+          <a href="#about">关于小窝</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>欢迎来到 · <span data-config="domain">173682.xyz</span></span>
+            </p>
+            <h1 class="hero-title" data-config="tagline">
+              把平凡的日子，酿成闪闪发光的小确幸
+            </h1>
+            <p class="hero-subtitle" data-config="subtitle">
+              这里是一方安静的个人小角落，记录生活里的微风与热茶、读书笔记、光影感悟和那些值得收藏的温柔瞬间。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#journal">翻阅随笔</a>
+              <button type="button" class="btn btn-secondary" id="heroJoyBtn">
+                抽一句小确幸
+              </button>
+            </div>
+
+            <dl class="hero-stats" aria-label="小窝概况">
+              <div>
+                <dt>收录随笔</dt>
+                <dd id="statArticles">6 篇</dd>
+              </div>
+              <div>
+                <dt>书影清单</dt>
+                <dd id="statShelf">8 部</dd>
+              </div>
+              <div>
+                <dt>站点性质</dt>
+                <dd>个人非经营性</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual">
+            <div class="window-card" role="img" aria-label="暖阳照进窗台、桌上有热茶、书本、盆栽和小猫的温馨插画">
+              <svg class="cozy-scene" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--scene-sky-top)" />
+                    <stop offset="100%" stop-color="var(--scene-sky-bottom)" />
+                  </linearGradient>
+                  <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--scene-beam)" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="var(--scene-beam)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 墙面背景 -->
+                <rect width="460" height="360" rx="28" fill="var(--scene-wall)" />
+
+                <!-- 窗外风景 -->
+                <g>
+                  <rect x="64" y="42" width="214" height="190" rx="18" fill="url(#skyGrad)" />
+                  <!-- 太阳 / 月亮 -->
+                  <circle class="celestial-sun" cx="218" cy="96" r="24" fill="var(--scene-sun)" />
+                  <g class="celestial-moon">
+                    <circle cx="216" cy="94" r="20" fill="#F4DFB4" />
+                    <circle cx="226" cy="87" r="18" fill="var(--scene-sky-top)" />
+                    <circle cx="112" cy="76" r="2.2" fill="#FFF3D6" opacity="0.9" />
+                    <circle cx="148" cy="108" r="1.7" fill="#FFF3D6" opacity="0.75" />
+                    <circle cx="184" cy="70" r="1.5" fill="#FFF3D6" opacity="0.8" />
+                    <circle cx="250" cy="126" r="1.8" fill="#FFF3D6" opacity="0.75" />
+                  </g>
+                  <!-- 远山与云朵 -->
+                  <path d="M96 124c0-7 6-12 13-12 3-7 10-11 18-11 9 0 17 6 19 14 5 0 10 4 10 9 0 5-4 8-9 8H105c-5 0-9-3-9-8Z" fill="var(--scene-cloud)" opacity="0.82" />
+                  <path d="M64 198c44-28 96-30 144-8 26 12 48 12 70 4v38H64v-34Z" fill="var(--scene-hill-far)" />
+                  <path d="M64 214c52-20 112-10 162 4 18 5 36 4 52-2v16H64v-18Z" fill="var(--scene-hill-near)" />
+                </g>
+
+                <!-- 窗框 -->
+                <rect x="64" y="42" width="214" height="190" rx="18" stroke="var(--scene-frame)" stroke-width="10" />
+                <line x1="171" y1="42" x2="171" y2="232" stroke="var(--scene-frame)" stroke-width="6" />
+                <line x1="64" y1="146" x2="278" y2="146" stroke="var(--scene-frame)" stroke-width="6" />
+
+                <!-- 窗边洒下的斜光 -->
+                <polygon points="74,236 270,236 390,340 160,340" fill="url(#beamGrad)" />
+
+                <!-- 墙上小画框 -->
+                <g transform="translate(316 66)">
+                  <rect width="92" height="114" rx="10" fill="var(--surface-elevated)" stroke="var(--scene-frame)" stroke-width="4" />
+                  <circle cx="46" cy="48" r="18" fill="var(--accent-soft)" />
+                  <path d="M24 88c12-18 28-22 44-8" stroke="var(--secondary)" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M36 52l9-12 10 12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+
+                <!-- 木质书桌 -->
+                <rect x="28" y="232" width="404" height="22" rx="10" fill="var(--scene-desk)" />
+                <rect x="44" y="254" width="372" height="106" fill="var(--scene-desk-shadow)" opacity="0.26" />
+
+                <!-- 绿植盆栽 -->
+                <g transform="translate(76 168)">
+                  <path d="M24 44c-10-16-8-34 6-42 6 12 8 27 0 42Z" fill="var(--secondary)" />
+                  <path d="M30 46c6-18 20-28 34-26-2 15-12 28-28 32Z" fill="var(--scene-leaf-bright)" />
+                  <path d="M18 46c-14-4-24-16-24-28 14 2 24 12 28 28Z" fill="var(--scene-leaf-bright)" opacity="0.9" />
+                  <path d="M8 46h40l-5 30a6 6 0 0 1-6 5H19a6 6 0 0 1-6-5L8 46Z" fill="var(--accent)" />
+                  <rect x="4" y="42" width="48" height="9" rx="4.5" fill="var(--accent-deep)" />
+                </g>
+
+                <!-- 叠放的书与翻开的笔记本 -->
+                <g transform="translate(182 214)">
+                  <rect x="0" y="10" width="96" height="14" rx="4" fill="var(--secondary)" />
+                  <rect x="8" y="0" width="80" height="12" rx="4" fill="var(--honey)" />
+                  <line x1="18" y1="6" x2="72" y2="6" stroke="var(--surface-elevated)" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                </g>
+
+                <!-- 热茶杯与轻轻飘起的热气 -->
+                <g transform="translate(310 202)">
+                  <path class="steam-line steam-1" d="M18 -4c-3-6 4-10 1-16" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                  <path class="steam-line steam-2" d="M30 -2c-3-7 4-11 1-18" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                  <rect x="4" y="6" width="40" height="28" rx="9" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
+                  <path d="M44 13h4a6 6 0 0 1 0 12h-4" stroke="var(--ink)" stroke-width="2.2" />
+                  <path d="M13 15c2 2 5 2 7 0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                  <rect x="-4" y="34" width="56" height="5" rx="2.5" fill="var(--accent-soft)" />
+                </g>
+
+                <!-- 打盹的小猫 -->
+                <g transform="translate(116 266)">
+                  <ellipse cx="104" cy="40" rx="64" ry="22" fill="var(--scene-rug)" />
+                  <path d="M72 34c0-18 17-30 38-30 19 0 34 11 36 27 1 11-7 17-18 17H86c-8 0-14-6-14-14Z" fill="var(--scene-cat)" />
+                  <path d="M84 12l-6-14 14 8M118 9l8-11 3 16" fill="var(--scene-cat)" />
+                  <path d="M90 25c3 3 7 3 10 0M112 25c3 3 7 3 10 0" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" />
+                  <path d="M144 38c14 2 22-8 16-18" stroke="var(--scene-cat)" stroke-width="8" stroke-linecap="round" />
+                </g>
+
+                <!-- 夜灯暖光 -->
+                <g transform="translate(362 246)">
+                  <rect x="18" y="36" width="22" height="6" rx="3" fill="var(--ink)" />
+                  <path d="M29 36V12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+                  <path d="M10 14h38l-8-20H18l-8 20Z" fill="var(--honey)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                  <ellipse class="lamp-glow" cx="29" cy="24" rx="36" ry="18" fill="var(--honey)" opacity="0.22" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 今日心情与小确幸 -->
+      <section class="mood-section" aria-labelledby="moodHeading">
+        <div class="container">
+          <div class="mood-panel">
+            <div class="mood-top">
+              <div>
+                <h2 class="section-eyebrow" id="moodHeading">此刻氛围</h2>
+                <p class="mood-quote" id="dailyJoyText" aria-live="polite">
+                  刚晾好的被子带着太阳的味道，晚上躺进去的那一秒，全世界都很温柔。
+                </p>
+              </div>
+              <button type="button" class="btn btn-soft" id="nextJoyBtn">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>换一句</span>
+              </button>
+            </div>
+
+            <div class="mood-controls">
+              <div class="mood-pills" id="moodPills" role="group" aria-label="选择当前氛围"></div>
+              <p class="mood-note" id="moodNote"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日常随笔 -->
+      <section class="section" id="journal" aria-labelledby="journalHeading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">JOURNAL</p>
+              <h2 class="section-title" id="journalHeading">日常随笔</h2>
+              <p class="section-desc">记录生活里的细碎光亮、读后随想与慢下来的周末。</p>
+            </div>
+
+            <div class="tablist-wrap">
+              <div class="tablist" id="categoryTabs" role="tablist" aria-label="随笔分类筛选"></div>
+            </div>
+          </div>
+
+          <div class="articles-grid" id="articlesGrid" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 读书影记 -->
+      <section class="section section-tinted" id="shelf" aria-labelledby="shelfHeading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">BOOKSHELF &amp; CINEMA</p>
+              <h2 class="section-title" id="shelfHeading">小窝书架与影单</h2>
+              <p class="section-desc">那些陪我度过许多安静夜晚的书与电影，慢慢读，反复看。</p>
+            </div>
+          </div>
+
+          <div class="shelf-columns">
+            <div class="shelf-group">
+              <h3 class="shelf-heading">精选书架</h3>
+              <div class="shelf-list" id="booksList"></div>
+            </div>
+            <div class="shelf-group">
+              <h3 class="shelf-heading">治愈光影</h3>
+              <div class="shelf-list" id="filmsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 时光碎片 -->
+      <section class="section" id="timeline" aria-labelledby="timelineHeading">
+        <div class="container timeline-layout">
+          <div class="timeline-intro">
+            <p class="section-kicker">MOMENTS</p>
+            <h2 class="section-title" id="timelineHeading">时光碎片</h2>
+            <p class="section-desc">不必每次都写成完整的文章，一两句轻盈的记录，也能留住当下的温度。</p>
+          </div>
+          <ol class="timeline-list" id="timelineList"></ol>
+        </div>
+      </section>
+
+      <!-- 关于小窝 -->
+      <section class="section section-tinted" id="about" aria-labelledby="aboutHeading">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <p class="section-kicker">ABOUT</p>
+            <h2 class="section-title" id="aboutHeading" data-config="aboutTitle">关于这座小小屋檐</h2>
+            <div class="about-paragraphs" id="aboutParagraphs"></div>
+            <div class="about-actions">
+              <button type="button" class="btn btn-secondary" id="copyUrlBtn">复制本站地址</button>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <aside class="about-card" aria-label="小窝信息卡片">
+            <h3 class="about-card-title">小窝名片</h3>
+            <dl class="principle-list" id="principleList"></dl>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title" data-config="siteName">我的快乐小窝</p>
+          <p class="footer-note" data-config="footerNote">无广告 · 无追踪 · 纯静态个人生活随笔</p>
+        </div>
+
+        <div class="footer-meta">
+          <p id="copyrightLine">© 2026 我的快乐小窝</p>
+          <p class="filing-line" id="filingLine"></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 随笔阅读弹窗 -->
+    <dialog class="reader-dialog" id="readerDialog" aria-labelledby="readerTitle">
+      <article class="reader-shell">
+        <header class="reader-header">
+          <div class="reader-meta">
+            <span class="badge" id="readerCategory">生活日常</span>
+            <span id="readerDate">2026-12-21</span>
+            <span id="readerReadTime">3 分钟阅读</span>
+          </div>
+          <div class="reader-tools">
+            <button type="button" class="tool-btn" id="fontSizeToggle" aria-label="切换阅读字号">
+              A+
+            </button>
+            <button type="button" class="tool-btn close-btn" id="readerClose" aria-label="关闭阅读窗口">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="reader-body">
+          <h2 class="reader-title" id="readerTitle"></h2>
+          <div class="reader-tags" id="readerTags"></div>
+          <div class="reader-content" id="readerContent"></div>
+        </div>
+
+        <footer class="reader-footer">
+          <button type="button" class="btn btn-soft" id="readerPrev">← 上一篇</button>
+          <button type="button" class="btn btn-soft" id="readerNext">下一篇 →</button>
+        </footer>
+      </article>
+    </dialog>
+
+    <script src="./site-config.js"></script>
+    <script src="./content.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
